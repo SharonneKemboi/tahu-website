@@ -297,6 +297,46 @@
     .reveal{opacity:1; transform:none; transition:none;}
     .scroll-cue .line{animation:none;}
   }
+
+  /* CURRICULUM */
+  .curr-tabs{display:flex; gap:10px; margin-top:44px; flex-wrap:wrap;}
+  .curr-tab{
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:.92rem;
+    padding:12px 22px; border-radius:999px; border:2px solid #CFE3E6; background:var(--white);
+    color:var(--dark); cursor:pointer; transition:all .2s ease;
+  }
+  .curr-tab:hover{border-color:var(--teal);}
+  .curr-tab:focus-visible{outline:3px solid var(--aqua); outline-offset:2px;}
+  .curr-tab[aria-selected="true"]{background:var(--teal); border-color:var(--teal); color:var(--white);}
+  .curr-panel{display:none; margin-top:30px;}
+  .curr-panel.active{display:block; animation:fadeIn .4s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  .curr-meta{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px;}
+  .curr-meta span{
+    font-size:.8rem; font-weight:600; padding:6px 14px; border-radius:999px;
+    background:#EAF6F7; color:var(--teal-dark);
+  }
+  .curr-summary{max-width:640px; color:#4A5A68; margin-bottom:28px;}
+  .modules{display:grid; gap:14px;}
+  .module{
+    display:grid; grid-template-columns:110px 1fr; gap:22px; align-items:start;
+    background:var(--white); border:1px solid #E7EEF0; border-radius:16px; padding:22px 26px;
+  }
+  @media(max-width:640px){.module{grid-template-columns:1fr; gap:8px;}}
+  .module-week{font-family:'Poppins',sans-serif; font-weight:700; color:var(--orange); font-size:.9rem;}
+  .module h4{font-size:1.05rem; margin-bottom:6px;}
+  .module p{margin:0 0 10px; font-size:.92rem; color:#5A6B78;}
+  .module .topics{display:flex; flex-wrap:wrap; gap:8px;}
+  .module .topics li{
+    font-size:.8rem; padding:4px 12px; border-radius:999px; background:var(--light);
+    border:1px solid #DCE6E9; color:var(--dark);
+  }
+  .curr-outcome{
+    margin-top:18px; padding:20px 26px; border-radius:16px;
+    background:linear-gradient(135deg, var(--teal-dark), var(--teal)); color:var(--white);
+  }
+  .curr-outcome strong{font-family:'Poppins',sans-serif; display:block; margin-bottom:4px;}
+  .curr-outcome span{font-size:.92rem; color:#D6ECEE;}
 </style>
 </head>
 <body>
@@ -312,6 +352,7 @@
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#programs">Programs</a>
+        <a href="#curriculum">Curriculum</a>
         <a href="#impact">Impact</a>
         <a href="#gallery">Gallery</a>
         <a href="#involved">Partners</a>
@@ -329,6 +370,7 @@
   <a href="#home">Home</a>
   <a href="#about">About</a>
   <a href="#programs">Programs</a>
+  <a href="#curriculum">Curriculum</a>
   <a href="#impact">Impact</a>
   <a href="#gallery">Gallery</a>
   <a href="#involved">Partners</a>
@@ -559,8 +601,108 @@
   </div>
 </section>
 
+<!-- CURRICULUM -->
+<section id="curriculum" style="background:#EFF7F8;">
+  <div class="wrap">
+    <div class="eyebrow">
+      <svg class="drop" viewBox="0 0 9 11"><path d="M4.5 0C4.5 0 0 5 0 7.3A4.5 4.5 0 0 0 9 7.3C9 5 4.5 0 4.5 0Z" fill="var(--teal)"/></svg>
+      Curriculum
+    </div>
+    <h2 class="section-title">What you'll learn, module by module.</h2>
+    <p class="section-lead">Each program builds on the one before it. Pick a program to see its modules and what you'll be able to do when you finish.</p>
+
+    <div class="curr-tabs" role="tablist" aria-label="Programs">
+      <button class="curr-tab" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">Digital Foundations</button>
+      <button class="curr-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2">Data for Change</button>
+      <button class="curr-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3">Future Ready</button>
+    </div>
+
+    <!-- Panel 1 -->
+    <div class="curr-panel active" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+      <div class="curr-meta"><span>6 weeks</span><span>No experience needed</span><span>Certificate on completion</span></div>
+      <p class="curr-summary">Start here. You'll get comfortable with a computer, the internet, and the everyday tools used in school and work.</p>
+      <div class="modules">
+        <div class="module">
+          <div class="module-week">Weeks 1–2</div>
+          <div><h4>Computer literacy</h4><p>Get confident with a laptop: files, folders, settings, and typing.</p>
+            <ul class="topics"><li>Parts of a computer</li><li>Files &amp; folders</li><li>Typing practice</li></ul></div>
+        </div>
+        <div class="module">
+          <div class="module-week">Weeks 3–4</div>
+          <div><h4>Internet &amp; productivity tools</h4><p>Search well, use email, and write documents and presentations.</p>
+            <ul class="topics"><li>Web search</li><li>Email</li><li>Word &amp; Docs</li><li>Slides</li></ul></div>
+        </div>
+        <div class="module">
+          <div class="module-week">Weeks 5–6</div>
+          <div><h4>Online safety</h4><p>Protect your accounts, spot scams, and manage your digital footprint.</p>
+            <ul class="topics"><li>Strong passwords</li><li>Spotting scams</li><li>Privacy settings</li></ul></div>
+        </div>
+      </div>
+      <div class="curr-outcome"><strong>By the end</strong><span>You can use a computer and the internet independently and safely, and you are ready for Data for Change.</span></div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="curr-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+      <div class="curr-meta"><span>8 weeks</span><span>Requires Digital Foundations or equivalent skills</span><span>Certificate on completion</span></div>
+      <p class="curr-summary">Learn to collect, clean, analyze, and present data, then use it to tell a story that leads to action.</p>
+      <div class="modules">
+        <div class="module">
+          <div class="module-week">Weeks 1–2</div>
+          <div><h4>Data basics &amp; ethics</h4><p>What data is, where it comes from, and how to handle it responsibly.</p>
+            <ul class="topics"><li>Types of data</li><li>Consent &amp; privacy</li><li>Data ethics</li></ul></div>
+        </div>
+        <div class="module">
+          <div class="module-week">Weeks 3–4</div>
+          <div><h4>Data collection</h4><p>Design simple surveys and gather information from your community.</p>
+            <ul class="topics"><li>Survey design</li><li>Mobile data collection</li><li>Cleaning data</li></ul></div>
+        </div>
+        <div class="module">
+          <div class="module-week">Weeks 5–6</div>
+          <div><h4>Excel for analysis</h4><p>Organize, summarize, and chart data in spreadsheets.</p>
+            <ul class="topics"><li>Formulas</li><li>Pivot tables</li><li>Charts</li></ul></div>
+        </div>
+        <div class="module">
+          <div class="module-week">Weeks 7–8</div>
+          <div><h4>Power BI &amp; storytelling</h4><p>Build a dashboard and present your findings clearly.</p>
+            <ul class="topics"><li>Dashboards</li><li>Visual design</li><li>Presenting insights</li></ul></div>
+        </div>
+      </div>
+      <div class="curr-outcome"><strong>By the end</strong><span>You complete a capstone project: a dashboard built from real community data, presented to an audience.</span></div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="curr-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+      <div class="curr-meta"><span>8 weeks</span><span>Mentor matched</span><span>Certificate on completion</span></div>
+      <p class="curr-summary">Turn your skills into income: apply for jobs, start freelancing, or launch your own idea, with an AI-ready mindset.</p>
+      <div class="modules">
+        <div class="module">
+          <div class="module-week">Weeks 1–2</div>
+          <div><h4>Career readiness</h4><p>Present yourself well to employers.</p>
+            <ul class="topics"><li>CV writing</li><li>LinkedIn optimization</li><li>Interview preparation</li></ul></div>
+        </div>
+        <div class="module">
+          <div class="module-week">Weeks 3–4</div>
+          <div><h4>Freelancing</h4><p>Find clients, price your work, and deliver professionally online.</p>
+            <ul class="topics"><li>Freelance platforms</li><li>Pricing</li><li>Client communication</li></ul></div>
+        </div>
+        <div class="module">
+          <div class="module-week">Weeks 5–6</div>
+          <div><h4>Entrepreneurship</h4><p>Shape an idea into a simple plan.</p>
+            <ul class="topics"><li>Business ideas</li><li>Budgeting</li><li>Pitching</li></ul></div>
+        </div>
+        <div class="module">
+          <div class="module-week">Weeks 7–8</div>
+          <div><h4>AI fundamentals</h4><p>Understand what AI can and can't do, and use it responsibly in your work.</p>
+            <ul class="topics"><li>How AI works</li><li>AI tools for work</li><li>Responsible use</li></ul></div>
+        </div>
+      </div>
+      <div class="curr-outcome"><strong>By the end</strong><span>You have a polished CV and LinkedIn profile, a first freelance or business plan, and a mentor to keep guiding you.</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- GET INVOLVED -->
-<section id="involved" style="background:#EFF7F8;">
+<section id="involved">
   <div class="wrap">
     <div class="eyebrow">
       <svg class="drop" viewBox="0 0 9 11"><path d="M4.5 0C4.5 0 0 5 0 7.3A4.5 4.5 0 0 0 9 7.3C9 5 4.5 0 4.5 0Z" fill="var(--teal)"/></svg>
@@ -692,6 +834,7 @@
         <h4>Quick Links</h4>
         <ul>
           <li><a href="#programs">Programs</a></li>
+          <li><a href="#curriculum">Curriculum</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -724,6 +867,26 @@
   const mobileMenu = document.getElementById('mobileMenu');
   menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
   mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // Curriculum tabs
+  const currTabs = document.querySelectorAll('.curr-tab');
+  const currPanels = document.querySelectorAll('.curr-panel');
+  function showTab(i){
+    currTabs.forEach((t, idx) => t.setAttribute('aria-selected', idx === i ? 'true' : 'false'));
+    currPanels.forEach((p, idx) => {
+      p.classList.toggle('active', idx === i);
+      p.hidden = idx !== i;
+    });
+  }
+  currTabs.forEach((t, i) => {
+    t.addEventListener('click', () => showTab(i));
+    t.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + currTabs.length) % currTabs.length;
+        showTab(next); currTabs[next].focus();
+      }
+    });
+  });
 
   // Reveal on scroll
   const revealEls = document.querySelectorAll('.reveal');
@@ -822,4 +985,5 @@
 </script>
 
 </body>
+</html>
 </html>
