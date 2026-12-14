@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TAHU makes practical digital learning more accessible to women and girls of all ages, with community-led learning and flexible pathways.">
 <link rel="icon" type="image/png" href="images/logo-icon.png">
 <title>TAHU — Transform. Actualize. Hub for Uplift.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +20,21 @@
     --max: 1180px;
   }
   *{box-sizing:border-box;}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px;}
+  .skip-link{position:absolute;left:12px;top:-60px;z-index:300;background:#fff;color:var(--dark);padding:12px 16px;border-radius:8px;font-weight:700;}
+  .skip-link:focus{top:12px;}
+  .access-note{font-size:.9rem;color:#526572;background:#fff;border-left:4px solid var(--orange);padding:14px 18px;border-radius:8px;margin-top:24px;}
+  .pathway-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;}
+  .pathway{background:#fff;border:1px solid #dce9eb;border-radius:14px;padding:22px;}
+  .pathway h3{font-size:1rem;margin-bottom:8px;}
+  .pathway p{font-size:.9rem;color:#5a6b78;margin:0;}
+  .level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;}
+  .level{background:#eaf6f7;border-radius:12px;padding:16px;}
+  .level strong{display:block;color:var(--teal-dark);font-family:Poppins,sans-serif;margin-bottom:4px;}
+  .level span{font-size:.85rem;color:#526572;}
+  .hub-callout{margin-top:34px;padding:26px;border-radius:16px;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;}
+  .hub-callout p{color:#c9e6e8;max-width:650px;margin:8px 0 0;}
+  @media(max-width:760px){.pathway-grid,.level-grid{grid-template-columns:1fr;}.hub-callout{align-items:flex-start;}}
   html{scroll-behavior:smooth;}
   body{
     margin:0;
@@ -187,8 +203,8 @@
     background:linear-gradient(135deg, var(--dark), var(--teal-dark));
     position:relative; overflow:hidden;
   }
-  .impact-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:30px; margin-top:56px;}
-  @media(max-width:880px){.impact-grid{grid-template-columns:repeat(2,1fr);}}
+  .impact-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:30px; margin-top:56px;}
+  @media(max-width:880px){.impact-grid{grid-template-columns:1fr;}}
   .impact-item{text-align:left; border-left:2px solid rgba(255,255,255,.15); padding-left:20px;}
   .impact-item strong{
     display:block; font-family:'Poppins',sans-serif; font-weight:800;
@@ -345,6 +361,8 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content">
 
 <header id="siteHeader">
   <div class="wrap">
@@ -357,14 +375,14 @@
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#programs">Programs</a>
-        <a href="#curriculum">Curriculum</a>
+        <a href="#curriculum">Learn</a>
         <a href="#impact">Impact</a>
         <a href="#gallery">Gallery</a>
         <a href="#involved">Partners</a>
         <a href="#contact">Contact</a>
       </div>
       <a href="#involved" class="btn btn-primary nav-cta">Join the Program</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
     </nav>
@@ -375,7 +393,7 @@
   <a href="#home">Home</a>
   <a href="#about">About</a>
   <a href="#programs">Programs</a>
-  <a href="#curriculum">Curriculum</a>
+  <a href="#curriculum">Learn</a>
   <a href="#impact">Impact</a>
   <a href="#gallery">Gallery</a>
   <a href="#involved">Partners</a>
@@ -387,17 +405,17 @@
 <section class="hero" id="home">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <div class="eyebrow"><svg class="drop" viewBox="0 0 9 11"><path d="M4.5 0C4.5 0 0 5 0 7.3A4.5 4.5 0 0 0 9 7.3C9 5 4.5 0 4.5 0Z" fill="var(--teal)"/></svg> TAHU — Nairobi, Kenya</div>
-      <h1>Transforming Lives Through <span class="hl">Data &amp; Digital Skills</span></h1>
-      <p>Empowering women and girls from marginalized communities with data literacy, digital skills, and opportunities to thrive in the digital economy.</p>
+      <div class="eyebrow"><svg class="drop" viewBox="0 0 9 11"><path d="M4.5 0C4.5 0 0 5 0 7.3A4.5 4.5 0 0 0 9 7.3C9 5 4.5 0 4.5 0Z" fill="var(--teal)"/></svg> Community-led learning · Global vision</div>
+      <h1>Digital skills should be <span class="hl">within everyone’s reach.</span></h1>
+      <p>TAHU creates welcoming pathways into digital learning for girls and women of all ages. We bring practical skills, supportive mentors and accessible learning into communities where opportunity has been limited.</p>
       <div class="hero-btns">
         <a href="#involved" class="btn btn-primary">Join the Program</a>
         <a href="#contact" class="btn btn-outline dark-ctx">Partner With Us</a>
       </div>
       <div class="hero-stats">
-        <div><strong>500+</strong><span>Women trained</span></div>
-        <div><strong>20+</strong><span>Communities reached</span></div>
-        <div><strong>100+</strong><span>Certifications earned</span></div>
+        <div><strong>Learn</strong><span>At your own pace</span></div>
+        <div><strong>Connect</strong><span>With your community</span></div>
+        <div><strong>Grow</strong><span>Into new opportunities</span></div>
       </div>
     </div>
     <div class="hero-photo">
@@ -432,8 +450,8 @@
         <span>H · Hub</span>
         <span>U · Uplift</span>
       </div>
-      <p>TAHU is a non-profit organization dedicated to equipping women and girls from marginalized communities with practical digital skills and data literacy. We believe that understanding data unlocks opportunities, builds confidence, and empowers communities to create lasting change.</p>
-      <p>Through training, mentorship, and community engagement, TAHU creates pathways for economic empowerment and digital inclusion.</p>
+      <p>TAHU is a community-led initiative working to make digital learning more accessible to girls and women of all ages. We believe that practical digital skills, data literacy and confidence can open doors to new opportunities and help communities shape their futures.</p>
+      <p>Through community outreach, practical training, mentorship and partnerships, TAHU supports learners with different starting points, learning needs and levels of access to technology.</p>
     </div>
     <div class="about-art reveal">
       <svg viewBox="0 0 420 380" width="100%">
@@ -460,7 +478,7 @@
           <svg class="drop" viewBox="0 0 9 11"><path d="M4.5 0C4.5 0 0 5 0 7.3A4.5 4.5 0 0 0 9 7.3C9 5 4.5 0 4.5 0Z" fill="var(--orange)"/></svg>
           Mission
         </div>
-        <h2 class="section-title" style="color:#fff;">To empower women and girls through accessible digital education.</h2>
+        <h2 class="section-title" style="color:#fff;">To make practical digital education accessible to women and girls of all ages.</h2>
         <p class="section-lead">Accessible digital education, data literacy, and technology-driven opportunities that foster independence, innovation, and sustainable development.</p>
       </div>
       <div class="reveal" style="border-left:1px solid rgba(255,255,255,.15); padding-left:50px;">
@@ -468,7 +486,7 @@
           <svg class="drop" viewBox="0 0 9 11"><path d="M4.5 0C4.5 0 0 5 0 7.3A4.5 4.5 0 0 0 9 7.3C9 5 4.5 0 4.5 0Z" fill="var(--orange)"/></svg>
           Vision
         </div>
-        <h2 class="section-title" style="color:#fff;">A future where every woman thrives in the digital economy.</h2>
+        <h2 class="section-title" style="color:#fff;">A future where every woman and girl can participate confidently in a digital world.</h2>
         <p class="section-lead">We envision a future where every woman has the skills, confidence, and digital access needed to participate fully in the global digital economy.</p>
       </div>
     </div>
@@ -541,12 +559,11 @@
       <svg class="drop" viewBox="0 0 9 11"><path d="M4.5 0C4.5 0 0 5 0 7.3A4.5 4.5 0 0 0 9 7.3C9 5 4.5 0 4.5 0Z" fill="var(--orange)"/></svg>
       Our Impact
     </div>
-    <h2 class="section-title" style="color:#fff;">Numbers that reflect real lives changed.</h2>
+    <h2 class="section-title" style="color:#fff;">Where we are so far.</h2>
     <div class="impact-grid">
-      <div class="impact-item reveal"><strong data-count="500">0<span class="plus">+</span></strong><span>Women Trained</span></div>
-      <div class="impact-item reveal"><strong data-count="20">0<span class="plus">+</span></strong><span>Communities Reached</span></div>
-      <div class="impact-item reveal"><strong data-count="50">0<span class="plus">+</span></strong><span>Workshops</span></div>
-      <div class="impact-item reveal"><strong data-count="100">0<span class="plus">+</span></strong><span>Digital Certifications</span></div>
+      <div class="impact-item reveal"><strong>800+</strong><span>Women at our first community outreach</span></div>
+      <div class="impact-item reveal"><strong>30</strong><span>Women in our first cohort</span></div>
+      <div class="impact-item reveal"><strong>10</strong><span>Workshops held</span></div>
     </div>
   </div>
 </section>
@@ -558,12 +575,12 @@
       <svg class="drop" viewBox="0 0 9 11"><path d="M4.5 0C4.5 0 0 5 0 7.3A4.5 4.5 0 0 0 9 7.3C9 5 4.5 0 4.5 0Z" fill="var(--teal)"/></svg>
       Programs
     </div>
-    <h2 class="section-title">Three programs, one path from first click to first offer.</h2>
+    <h2 class="section-title">Flexible programmes for different starting points and ambitions.</h2>
     <div class="programs-grid">
       <div class="program-card reveal">
         <div class="program-top p1"></div>
         <div class="program-body">
-          <div class="program-tag">Stage One</div>
+          <div class="program-tag">Shared starting point</div>
           <h3>Digital Foundations</h3>
           <p>Learning computer skills and internet basics — the groundwork every other skill builds on.</p>
         </div>
@@ -571,7 +588,7 @@
       <div class="program-card reveal">
         <div class="program-top p2"></div>
         <div class="program-body">
-          <div class="program-tag">Stage Two</div>
+          <div class="program-tag">Specialist programme</div>
           <h3>Data for Change</h3>
           <p>Data collection, Excel, Power BI, and storytelling — turning numbers into decisions and impact.</p>
         </div>
@@ -579,7 +596,7 @@
       <div class="program-card reveal">
         <div class="program-top p3"></div>
         <div class="program-body">
-          <div class="program-tag">Stage Three</div>
+          <div class="program-tag">Apply your skills</div>
           <h3>Future Ready</h3>
           <p>Career readiness, freelancing, entrepreneurship, and AI fundamentals for the road ahead.</p>
         </div>
@@ -595,8 +612,30 @@
       <svg class="drop" viewBox="0 0 9 11"><path d="M4.5 0C4.5 0 0 5 0 7.3A4.5 4.5 0 0 0 9 7.3C9 5 4.5 0 4.5 0Z" fill="var(--teal)"/></svg>
       Curriculum
     </div>
-    <h2 class="section-title">What you'll learn, module by module.</h2>
-    <p class="section-lead">Each program builds on the one before it. Pick a program to see its modules and what you'll be able to do when you finish.</p>
+    <h2 class="section-title">A shared foundation. Many ways to grow.</h2>
+    <p class="section-lead">Every learner deserves a starting point that works for them. TAHU’s curriculum begins with practical digital foundations, then opens into specialised learning pathways.</p>
+    <div class="modules" style="margin-top:30px;">
+      <div class="module"><div class="module-week">Foundation</div><div><h4>Digital foundations for everyday life</h4><p>Devices and accessibility tools; communication; internet and information literacy; online safety and wellbeing; data literacy; productivity; digital creativity; and responsible AI.</p><ul class="topics"><li>Devices &amp; connectivity</li><li>Communication</li><li>Online safety</li><li>Data basics</li><li>Productivity</li><li>Creativity</li><li>Responsible AI</li></ul></div></div>
+    </div>
+    <h3 style="font-family:Poppins,sans-serif;font-size:1.2rem;margin-top:34px;">Choose a pathway that interests you</h3>
+    <div class="pathway-grid">
+      <article class="pathway"><h3>Data &amp; Analytics</h3><p>Work with information, spreadsheets, visualisations and insights.</p></article>
+      <article class="pathway"><h3>Coding &amp; Technology</h3><p>Explore programming, digital tools and how technology is built.</p></article>
+      <article class="pathway"><h3>Digital Design &amp; Creativity</h3><p>Create visual content, digital stories and accessible materials.</p></article>
+      <article class="pathway"><h3>Artificial Intelligence</h3><p>Understand AI tools, their limits, risks and responsible uses.</p></article>
+      <article class="pathway"><h3>Digital Entrepreneurship</h3><p>Use digital tools to develop ideas, services and small businesses.</p></article>
+      <article class="pathway"><h3>Problem-Solving &amp; Innovation</h3><p>Use technology to understand needs and develop practical solutions.</p></article>
+    </div>
+    <h3 style="font-family:Poppins,sans-serif;font-size:1.2rem;margin-top:34px;">Progress at your own pace</h3>
+    <div class="level-grid">
+      <div class="level"><strong>Beginner</strong><span>Build confidence with supported demonstrations and guided practice.</span></div>
+      <div class="level"><strong>Developing</strong><span>Practise skills and complete tasks with growing independence.</span></div>
+      <div class="level"><strong>Independent</strong><span>Apply skills to projects and everyday challenges with confidence.</span></div>
+    </div>
+    <p class="access-note"><strong>Learning should not depend on what you can afford or read.</strong> TAHU aims to support multilingual, visual, audio, hands-on and low-connectivity learning. Literacy, age, disability or lack of a personal device should not be treated as reasons to exclude a learner.</p>
+    <div class="hub-callout"><div><h3 style="font-size:1.2rem;">Explore the TAHU Learning Hub</h3><p>We are developing accessible lessons, practical activities and downloadable learning resources. The online hub will grow in stages alongside community-based learning.</p></div><a href="#contact" class="btn btn-primary">Ask about learning</a></div>
+    <h3 style="font-family:Poppins,sans-serif;font-size:1.2rem;margin-top:48px;">Current programme outlines</h3>
+    <p class="curr-summary">These existing programme outlines remain part of TAHU’s offer. They can be adapted to learners’ starting skills and local delivery context.</p>
 
     <div class="curr-tabs" role="tablist" aria-label="Programs">
       <button class="curr-tab" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1">Digital Foundations</button>
@@ -606,7 +645,7 @@
 
     <!-- Panel 1 -->
     <div class="curr-panel active" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
-      <div class="curr-meta"><span>6 weeks</span><span>No experience needed</span><span>Certificate on completion</span></div>
+      <div class="curr-meta"><span>6 weeks</span><span>No experience needed</span><span>TAHU completion recognition</span></div>
       <p class="curr-summary">Start here. You'll get comfortable with a computer, the internet, and the everyday tools used in school and work.</p>
       <div class="modules">
         <div class="module">
@@ -625,12 +664,12 @@
             <ul class="topics"><li>Strong passwords</li><li>Spotting scams</li><li>Privacy settings</li></ul></div>
         </div>
       </div>
-      <div class="curr-outcome"><strong>By the end</strong><span>You can use a computer and the internet independently and safely, and you are ready for Data for Change.</span></div>
+      <div class="curr-outcome"><strong>By the end</strong><span>You can use a computer and the internet more confidently and safely, and identify a next learning step that suits you.</span></div>
     </div>
 
     <!-- Panel 2 -->
     <div class="curr-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
-      <div class="curr-meta"><span>8 weeks</span><span>Requires Digital Foundations or equivalent skills</span><span>Certificate on completion</span></div>
+      <div class="curr-meta"><span>8 weeks</span><span>Entry skills discussed with the facilitator</span><span>TAHU completion recognition</span></div>
       <p class="curr-summary">Learn to collect, clean, analyze, and present data, then use it to tell a story that leads to action.</p>
       <div class="modules">
         <div class="module">
@@ -654,12 +693,12 @@
             <ul class="topics"><li>Dashboards</li><li>Visual design</li><li>Presenting insights</li></ul></div>
         </div>
       </div>
-      <div class="curr-outcome"><strong>By the end</strong><span>You complete a capstone project: a dashboard built from real community data, presented to an audience.</span></div>
+      <div class="curr-outcome"><strong>By the end</strong><span>You complete a practical project, such as a dashboard using appropriately collected community data, and explain what you learned.</span></div>
     </div>
 
     <!-- Panel 3 -->
     <div class="curr-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
-      <div class="curr-meta"><span>8 weeks</span><span>Mentor matched</span><span>Certificate on completion</span></div>
+      <div class="curr-meta"><span>8 weeks</span><span>Mentorship where available</span><span>TAHU completion recognition</span></div>
       <p class="curr-summary">Turn your skills into income: apply for jobs, start freelancing, or launch your own idea, with an AI-ready mindset.</p>
       <div class="modules">
         <div class="module">
@@ -683,7 +722,7 @@
             <ul class="topics"><li>How AI works</li><li>AI tools for work</li><li>Responsible use</li></ul></div>
         </div>
       </div>
-      <div class="curr-outcome"><strong>By the end</strong><span>You have a polished CV and LinkedIn profile, a first freelance or business plan, and a mentor to keep guiding you.</span></div>
+      <div class="curr-outcome"><strong>By the end</strong><span>You have practical career or enterprise materials and a plan for your next step.</span></div>
     </div>
   </div>
 </section>
@@ -712,7 +751,7 @@
       <div class="involve-card reveal">
         <svg width="42" height="42" viewBox="0 0 42 42"><path d="M21 6C21 6 8 24 8 30a13 13 0 0 0 26 0C34 24 21 6 21 6Z" fill="#F39C34"/></svg>
         <h3>Donate</h3>
-        <p>Support digital inclusion initiatives — every gift funds a laptop hour, a workshop, a certificate.</p>
+        <p>Support digital inclusion initiatives — every gift helps us run more workshops and put laptops in learners’ hands.</p>
         <a href="#contact" class="btn btn-outline dark-ctx" style="align-self:flex-start;">Support Us</a>
       </div>
     </div>
@@ -768,7 +807,7 @@
     </div>
     <h2 class="section-title">Let's start a conversation.</h2>
     <div class="contact-grid">
-      <form class="reveal" onsubmit="return false;">
+      <form class="reveal" id="contactForm">
         <div class="form-field">
           <label for="name">Full name</label>
           <input type="text" id="name" name="name" placeholder="Your name" required>
@@ -781,26 +820,30 @@
           <label for="msg">Message</label>
           <textarea id="msg" name="message" rows="5" placeholder="Tell us how you'd like to get involved" required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary" style="border:none;">Send Message</button>
+        <button type="submit" class="btn btn-primary" style="border:none;">Prepare Email</button>
+        <p class="access-note" id="formNote" role="status">Submitting opens your email application with your message prepared. It is not sent automatically.</p>
       </form>
       <div class="contact-info reveal">
         <h3>Reach us directly</h3>
         <div class="info-row">
           <svg class="ic" viewBox="0 0 20 20"><path d="M2 5l8 6 8-6" stroke="#fff" stroke-width="1.6" fill="none"/><rect x="2" y="4" width="16" height="12" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
-          <div><strong>Email</strong><span>info@tahu.or.ke</span></div>
+          <div><strong>Email</strong><span>info@tahuglobal.org</span></div>
         </div>
         <div class="info-row">
           <svg class="ic" viewBox="0 0 20 20"><path d="M4 3h3l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2C9 19 1 11 1 5a2 2 0 0 1 2-2Z" fill="#fff"/></svg>
-          <div><strong>Phone</strong><span>+254 7XX XXX XXX</span></div>
+          <div><strong>Phone</strong><span><a href="tel:+447350217506">+44 7350 217506</a></span></div>
         </div>
         <div class="info-row">
           <svg class="ic" viewBox="0 0 20 20"><path d="M10 1C6 1 3 4 3 8c0 6 7 11 7 11s7-5 7-11c0-4-3-7-7-7Z" fill="#fff"/><circle cx="10" cy="8" r="2.5" fill="#0C7C8C"/></svg>
           <div><strong>Location</strong><span>Nairobi, Kenya</span></div>
         </div>
-        <a class="fb-link" href="https://www.facebook.com/profile.php?id=61582864181373" target="_blank" rel="noopener">
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="fb-link" href="https://www.facebook.com/profile.php?id=61582864181373" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 20 20"><path d="M13 2h-2c-2 0-3 1-3 3v2H6v3h2v8h3v-8h2l1-3h-3V5c0-.6.4-1 1-1h2V2Z" fill="#fff"/></svg>
           Follow us on Facebook
         </a>
+          <a class="fb-link" href="https://ke.linkedin.com/company/tahu-global" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7H1.8v11h2.7V7ZM3.1 2.5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2ZM18 11.7c0-2.5-1.3-4.9-4.2-4.9-1.5 0-2.5.8-2.9 1.6V7H8.3v11H11v-5.7c0-1.5.6-2.6 2-2.6 1.3 0 1.8 1 1.8 2.5V18H18v-6.3Z" fill="#fff"/></svg>Follow us on LinkedIn</a>
+        </div>
       </div>
     </div>
   </div>
@@ -829,18 +872,20 @@
         <h4>Connect</h4>
         <ul>
           <li><a href="https://www.facebook.com/profile.php?id=61582864181373" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="#contact">info@tahu.or.ke</a></li>
+          <li><a href="https://ke.linkedin.com/company/tahu-global" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="#contact">info@tahuglobal.org</a></li>
           <li><a href="#contact">Nairobi, Kenya</a></li>
           <li>www.tahu.or.ke · @tahuglobal</li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 TAHU. All Rights Reserved.</span>
+      <span>© <span id="currentYear">2026</span> TAHU. All Rights Reserved.</span>
       <span>Built with purpose, in Nairobi.</span>
     </div>
   </div>
 </footer>
+</main>
 
 <script>
   // Header scroll state
@@ -852,8 +897,15 @@
   // Mobile menu
   const menuBtn = document.getElementById('menuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
-  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+  const closeMenu = () => { mobileMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.setAttribute('aria-label','Open menu'); };
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+    menuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    if(isOpen) mobileMenu.querySelector('a').focus();
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
 
   // Curriculum tabs
   const currTabs = document.querySelectorAll('.curr-tab');
@@ -868,8 +920,9 @@
   currTabs.forEach((t, i) => {
     t.addEventListener('click', () => showTab(i));
     t.addEventListener('keydown', (e) => {
-      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
-        const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + currTabs.length) % currTabs.length;
+      if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){
+        e.preventDefault();
+        const next = e.key === 'Home' ? 0 : e.key === 'End' ? currTabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + currTabs.length) % currTabs.length;
         showTab(next); currTabs[next].focus();
       }
     });
@@ -877,44 +930,42 @@
 
   // Reveal on scroll
   const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else { revealEls.forEach(el => el.classList.add('in')); }
 
-  // Counters
-  const counters = document.querySelectorAll('[data-count]');
-  const counterIO = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){
-        const el = entry.target;
-        const target = parseInt(el.getAttribute('data-count'), 10);
-        const plusEl = el.querySelector('.plus');
-        let current = 0;
-        const duration = 1400;
-        const start = performance.now();
-        function tick(now){
-          const progress = Math.min((now - start) / duration, 1);
-          current = Math.floor(progress * target);
-          el.childNodes[0].nodeValue = current;
-          if(progress < 1){ requestAnimationFrame(tick); }
-          else { el.childNodes[0].nodeValue = target; }
-        }
-        requestAnimationFrame(tick);
-        counterIO.unobserve(el);
-      }
-    });
-  }, { threshold: 0.4 });
-  counters.forEach(el => counterIO.observe(el));
+  // Keep impact figures readable without relying on animation.
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+  // Contact form prepares an email; a server-side form endpoint can replace this later.
+  document.getElementById('contactForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if(!form.reportValidity()) return;
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('msg').value.trim();
+    const subject = encodeURIComponent('TAHU website enquiry from ' + name);
+    const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+    window.location.href = 'mailto:info@tahuglobal.org?subject=' + subject + '&body=' + body;
+    document.getElementById('formNote').textContent = 'Your email application should open with the message prepared. Please review and send it there.';
+  });
 
   // Gallery lightbox
   const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+  let lastGalleryTrigger = null;
   document.querySelectorAll('.gallery-tile').forEach(t => t.addEventListener('click', () => {
+    lastGalleryTrigger = t;
     lbImg.src = t.dataset.full; lbImg.alt = t.dataset.alt || ''; lb.classList.add('open');
+    document.getElementById('lbClose').focus();
   }));
-  const closeLb = () => lb.classList.remove('open');
-  lb.addEventListener('click', e => { if(e.target !== lbImg) closeLb(); });
-  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLb(); });
+  const closeLb = () => { lb.classList.remove('open'); if(lastGalleryTrigger) lastGalleryTrigger.focus(); };
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
 </script>
 
 </body>
