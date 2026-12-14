@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="images/logo-icon.png">
 <title>TAHU — Transform. Actualize. Hub for Uplift.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -82,21 +83,20 @@
   /* NAV */
   header{
     position:fixed; top:0; left:0; right:0; z-index:100;
-    padding:18px 0;
-    transition:background .3s ease, padding .3s ease, box-shadow .3s ease;
+    padding:12px 0;
+    background:rgba(255,255,255,.94); backdrop-filter:blur(10px);
+    transition:box-shadow .3s ease;
   }
-  header.scrolled{background:rgba(248,250,252,.92); backdrop-filter:blur(10px); padding:12px 0; box-shadow:0 2px 18px rgba(34,49,63,.08);}
+  header.scrolled{box-shadow:0 2px 18px rgba(34,49,63,.10);}
   nav{display:flex; align-items:center; justify-content:space-between;}
-  .brand{display:flex; align-items:center; gap:10px;}
-  .brand img{width:36px; height:36px; border-radius:8px;}
-  .brand span{font-family:'Poppins',sans-serif; font-weight:800; font-size:1.15rem; color:var(--white); letter-spacing:.01em; transition:color .3s ease;}
-  header.scrolled .brand span{color:var(--dark);}
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{height:52px; width:auto;}
+  .brand span{font-family:'Poppins',sans-serif; font-weight:700; font-size:1.2rem; color:var(--dark); letter-spacing:.28em;}
   .nav-links{display:flex; gap:34px;}
   .nav-links a{
-    font-size:.92rem; font-weight:600; color:rgba(255,255,255,.85);
+    font-size:.92rem; font-weight:600; color:var(--dark);
     position:relative; padding:4px 0; transition:color .3s ease;
   }
-  header.scrolled .nav-links a{color:var(--dark);}
   .nav-links a::after{
     content:''; position:absolute; left:0; bottom:-2px; height:2px; width:0;
     background:var(--orange); transition:width .25s ease;
@@ -105,8 +105,7 @@
   .nav-cta{display:none;}
   @media(min-width:880px){.nav-cta{display:inline-flex;}}
   .menu-btn{display:none; background:none; border:none; cursor:pointer; padding:6px;}
-  .menu-btn span{display:block; width:24px; height:2px; background:var(--white); margin:5px 0; transition:.3s;}
-  header.scrolled .menu-btn span{background:var(--dark);}
+  .menu-btn span{display:block; width:24px; height:2px; background:var(--dark); margin:5px 0; transition:.3s;}
   @media(max-width:879px){
     .nav-links{display:none;}
     .menu-btn{display:block;}
@@ -121,36 +120,36 @@
 
   /* HERO */
   .hero{
-    position:relative;
-    min-height:100vh;
-    display:flex; align-items:center;
-    background:linear-gradient(160deg, var(--dark) 0%, var(--teal-dark) 68%, var(--teal) 100%);
-    overflow:hidden;
-    padding-top:120px;
+    position:relative; padding:150px 0 96px; overflow:hidden;
+    background:linear-gradient(180deg,#FFFFFF 0%, var(--light) 100%);
   }
-  .hero-canvas{position:absolute; inset:0; z-index:0;}
-  .hero-blob{
-    position:absolute; top:-12%; right:-10%; width:640px; height:640px; border-radius:50%;
-    background:conic-gradient(from 200deg, var(--teal), var(--aqua), var(--orange), var(--teal));
-    filter:blur(90px); opacity:.35;
-  }
-  .hero-inner{position:relative; z-index:2; display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center;}
-  @media(max-width:900px){.hero-inner{grid-template-columns:1fr;}}
-  .hero h1{font-size:clamp(2.3rem,4.6vw,3.55rem); color:var(--white); max-width:600px;}
-  .hero h1 .hl{color:var(--orange);}
-  .hero p{color:#D6ECEE; font-size:1.12rem; max-width:520px; margin-top:22px;}
+  .hero-inner{display:grid; grid-template-columns:1.05fr .95fr; gap:64px; align-items:center;}
+  @media(max-width:900px){.hero{padding:112px 0 64px;} .hero-inner{grid-template-columns:1fr; gap:44px;}}
+  .hero h1{font-size:clamp(2.3rem,4.4vw,3.4rem); color:var(--dark); max-width:600px;}
+  .hero h1 .hl{color:var(--teal);}
+  .hero p{color:#4A5A68; font-size:1.12rem; max-width:520px; margin-top:22px;}
   .hero-btns{display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;}
-  .hero-stats{display:flex; gap:34px; margin-top:52px; flex-wrap:wrap;}
-  .hero-stats div strong{display:block; font-family:'Poppins',sans-serif; font-size:1.5rem; color:var(--white);}
-  .hero-stats div span{font-size:.8rem; color:#AFD9DB;}
+  .hero-stats{display:flex; gap:38px; margin-top:48px; flex-wrap:wrap; padding-top:28px; border-top:1px solid #DCE6E9; max-width:520px;}
+  .hero-stats div strong{display:block; font-family:'Poppins',sans-serif; font-size:1.55rem; color:var(--teal);}
+  .hero-stats div span{font-size:.8rem; color:#5A6B78;}
 
-  .hero-art{position:relative; width:100%; aspect-ratio:1/1; max-width:420px; justify-self:center;}
-
-  /* scroll cue */
-  .scroll-cue{position:absolute; bottom:26px; left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:6px;}
-  .scroll-cue span{font-size:.7rem; letter-spacing:.15em; text-transform:uppercase; color:#AFD9DB;}
-  .scroll-cue .line{width:1px; height:34px; background:linear-gradient(var(--aqua), transparent); animation:pulseLine 1.8s infinite;}
-  @keyframes pulseLine{0%,100%{opacity:.3;} 50%{opacity:1;}}
+  .hero-photo{position:relative; justify-self:center; width:100%; max-width:520px;}
+  .hero-photo::before{
+    content:''; position:absolute; inset:28px -22px -22px 28px; border-radius:30px 30px 30px 150px;
+    background:linear-gradient(145deg, var(--aqua), var(--teal)); opacity:.9;
+  }
+  .hero-photo img{
+    position:relative; width:100%; aspect-ratio:4/4.5; object-fit:cover; object-position:30% 50%;
+    border-radius:150px 30px 30px 30px; box-shadow:0 24px 50px rgba(34,49,63,.22);
+  }
+  .photo-chip{
+    position:absolute; left:-18px; bottom:34px; z-index:2; background:var(--white);
+    padding:12px 20px; border-radius:14px; box-shadow:0 12px 30px rgba(34,49,63,.18);
+    font-family:'Poppins',sans-serif; font-weight:600; font-size:.88rem; color:var(--dark);
+    border-left:4px solid var(--orange);
+  }
+  .pixels{position:absolute; top:-34px; left:-26px; width:110px; height:110px; z-index:2;}
+  @media(max-width:560px){.photo-chip{left:8px;} .hero-photo::before{inset:20px -10px -14px 20px;}}
 
   /* ABOUT */
   .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
@@ -229,17 +228,24 @@
   .gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:52px;}
   @media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
   .gallery-tile{
-    aspect-ratio:4/5; border-radius:16px; position:relative; overflow:hidden;
-    display:flex; align-items:flex-end; padding:18px;
-    color:var(--white); font-family:'Poppins',sans-serif; font-weight:600; font-size:1rem;
+    aspect-ratio:1/1; border-radius:16px; position:relative; overflow:hidden; padding:0; border:none; cursor:zoom-in;
+    display:block; width:100%; background:var(--dark); text-align:left;
   }
-  .gallery-tile::after{content:''; position:absolute; inset:0; background:linear-gradient(0deg, rgba(0,0,0,.55), transparent 55%);}
-  .gallery-tile span{position:relative; z-index:1;}
-  .gallery-tile svg{position:absolute; inset:0; width:100%; height:100%;}
-  .gt1{background:linear-gradient(135deg,#0C7C8C,#22313F);}
-  .gt2{background:linear-gradient(135deg,#F39C34,#0C7C8C);}
-  .gt3{background:linear-gradient(135deg,#35C4C9,#22313F);}
-  .gt4{background:linear-gradient(135deg,#22313F,#F39C34);}
+  .gallery-tile img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .gallery-tile:hover img{transform:scale(1.05);}
+  .gallery-tile:focus-visible{outline:3px solid var(--aqua); outline-offset:3px;}
+  .g-item{margin:0;}
+  .g-item figcaption{margin-top:12px; font-family:'Poppins',sans-serif; font-weight:600; font-size:.92rem; line-height:1.35; color:var(--dark);}
+  .lightbox{
+    position:fixed; inset:0; z-index:200; background:rgba(15,25,35,.92); display:none;
+    align-items:center; justify-content:center; padding:24px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:min(94vw,900px); max-height:88vh; border-radius:12px; object-fit:contain;}
+  .lightbox button{
+    position:absolute; top:18px; right:22px; background:var(--white); color:var(--dark); border:none;
+    width:42px; height:42px; border-radius:50%; font-size:1.4rem; cursor:pointer; line-height:1;
+  }
 
   /* TESTIMONIALS */
   .testi-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:52px;}
@@ -281,9 +287,8 @@
   footer{background:var(--dark); color:#C7D3D9; padding:64px 0 26px;}
   .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; margin-bottom:44px;}
   @media(max-width:760px){.footer-grid{grid-template-columns:1fr;}}
-  .footer-brand{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
-  .footer-brand img{width:34px; height:34px; border-radius:8px;}
-  .footer-brand span{font-family:'Poppins',sans-serif; font-weight:800; color:var(--white); font-size:1.1rem;}
+  .footer-logo{display:inline-block; background:var(--white); padding:14px 18px; border-radius:14px; margin-bottom:16px;}
+  .footer-logo img{width:120px; height:auto;}
   .footer-tag{font-size:.85rem; color:var(--aqua); font-weight:600; margin-bottom:12px;}
   footer h4{color:var(--white); font-size:.95rem; margin-bottom:16px;}
   footer ul li{margin-bottom:10px; font-size:.9rem;}
@@ -344,8 +349,8 @@
 <header id="siteHeader">
   <div class="wrap">
     <nav>
-      <a href="#home" class="brand">
-        <img src="data:image/jpeg;base64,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" alt="TAHU logo">
+      <a href="#home" class="brand" aria-label="TAHU home">
+        <img src="images/logo-icon.png" alt="">
         <span>TAHU</span>
       </a>
       <div class="nav-links">
@@ -380,19 +385,14 @@
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="hero-blob"></div>
-  <svg class="hero-canvas" id="nodeCanvas"></svg>
   <div class="wrap hero-inner">
-    <div>
-      <div class="eyebrow" style="color:var(--aqua);">
-        <svg class="drop" viewBox="0 0 9 11"><path d="M4.5 0C4.5 0 0 5 0 7.3A4.5 4.5 0 0 0 9 7.3C9 5 4.5 0 4.5 0Z" fill="var(--orange)"/></svg>
-        TAHU — Nairobi, Kenya
-      </div>
+    <div class="hero-copy">
+      <div class="eyebrow"><svg class="drop" viewBox="0 0 9 11"><path d="M4.5 0C4.5 0 0 5 0 7.3A4.5 4.5 0 0 0 9 7.3C9 5 4.5 0 4.5 0Z" fill="var(--teal)"/></svg> TAHU — Nairobi, Kenya</div>
       <h1>Transforming Lives Through <span class="hl">Data &amp; Digital Skills</span></h1>
       <p>Empowering women and girls from marginalized communities with data literacy, digital skills, and opportunities to thrive in the digital economy.</p>
       <div class="hero-btns">
         <a href="#involved" class="btn btn-primary">Join the Program</a>
-        <a href="#contact" class="btn btn-outline">Partner With Us</a>
+        <a href="#contact" class="btn btn-outline dark-ctx">Partner With Us</a>
       </div>
       <div class="hero-stats">
         <div><strong>500+</strong><span>Women trained</span></div>
@@ -400,34 +400,21 @@
         <div><strong>100+</strong><span>Certifications earned</span></div>
       </div>
     </div>
-    <div class="hero-art">
-      <svg viewBox="0 0 400 400" width="100%" height="100%">
-        <defs>
-          <linearGradient id="gradDrop" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#35C4C9"/>
-            <stop offset="55%" stop-color="#0C7C8C"/>
-            <stop offset="100%" stop-color="#F39C34"/>
-          </linearGradient>
-        </defs>
-        <g opacity=".95">
-          <path d="M200 40C200 40 90 190 90 260C90 315 140 360 200 360C260 360 310 315 310 260C310 190 200 40 200 40Z" fill="url(#gradDrop)"/>
-        </g>
-        <g stroke="#F8FAFC" stroke-width="2.4" opacity=".9" fill="none" stroke-linecap="round">
-          <path d="M140 250 L170 210 L200 235 L245 165" />
-        </g>
-        <g fill="#F8FAFC">
-          <circle cx="140" cy="250" r="6"/>
-          <circle cx="170" cy="210" r="6"/>
-          <circle cx="200" cy="235" r="6"/>
-          <circle cx="245" cy="165" r="7"/>
-        </g>
-        <g fill="#F39C34">
-          <circle cx="245" cy="165" r="3.5"/>
-        </g>
+    <div class="hero-photo">
+      <svg class="pixels" viewBox="0 0 110 110" aria-hidden="true">
+        <rect x="70" y="6" width="9" height="9" fill="#0C7C8C"/>
+        <rect x="88" y="22" width="12" height="12" fill="#F39C34"/>
+        <rect x="52" y="24" width="14" height="14" fill="#0C7C8C"/>
+        <rect x="76" y="42" width="8" height="8" fill="#35C4C9"/>
+        <rect x="38" y="46" width="10" height="10" fill="#35C4C9"/>
+        <rect x="60" y="62" width="16" height="16" fill="#0C7C8C"/>
+        <rect x="24" y="72" width="8" height="8" fill="#F39C34"/>
+        <rect x="42" y="88" width="12" height="12" fill="#35C4C9"/>
       </svg>
+      <img src="images/training-group.jpg" alt="Four women learning together around a laptop, with a blackboard behind them reading 'Data is Power. Knowledge is Freedom.'">
+      <div class="photo-chip">Empower. Educate. Elevate.</div>
     </div>
   </div>
-  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
 </section>
 
 <!-- ABOUT -->
@@ -741,10 +728,10 @@
     </div>
     <h2 class="section-title">Moments from the work.</h2>
     <div class="gallery-grid">
-      <div class="gallery-tile gt1 reveal"><span>Workshops</span></div>
-      <div class="gallery-tile gt2 reveal"><span>Training Sessions</span></div>
-      <div class="gallery-tile gt3 reveal"><span>Graduation Ceremonies</span></div>
-      <div class="gallery-tile gt4 reveal"><span>Community Outreach</span></div>
+      <figure class="g-item reveal"><button class="gallery-tile" data-full="images/training-group.jpg" data-alt="Women learning together around a laptop" aria-label="Enlarge: Training sessions"><img src="images/training-group.jpg" alt="Women learning together around a laptop" loading="lazy"></button><figcaption>Training sessions</figcaption></figure>
+      <figure class="g-item reveal"><button class="gallery-tile" data-full="images/hands-on.jpg" data-alt="Women practising on laptops" aria-label="Enlarge: Hands-on digital skills"><img src="images/hands-on.jpg" alt="Women practising on laptops" loading="lazy"></button><figcaption>Hands-on digital skills</figcaption></figure>
+      <figure class="g-item reveal"><button class="gallery-tile" data-full="images/myth-fact.jpg" data-alt="TAHU awareness poster: learning has no age limit" aria-label="Enlarge: Awareness campaigns"><img src="images/myth-fact.jpg" alt="TAHU awareness poster: learning has no age limit" loading="lazy"></button><figcaption>Awareness campaigns</figcaption></figure>
+      <figure class="g-item reveal"><button class="gallery-tile" data-full="images/outreach-lokori.jpg" data-alt="TAHU community outreach in Lokori, Turkana" aria-label="Enlarge: Community outreach, Lokori, Turkana"><img src="images/outreach-lokori.jpg" alt="TAHU community outreach in Lokori, Turkana" loading="lazy"></button><figcaption>Community outreach, Lokori, Turkana</figcaption></figure>
     </div>
   </div>
 </section>
@@ -800,7 +787,7 @@
         <h3>Reach us directly</h3>
         <div class="info-row">
           <svg class="ic" viewBox="0 0 20 20"><path d="M2 5l8 6 8-6" stroke="#fff" stroke-width="1.6" fill="none"/><rect x="2" y="4" width="16" height="12" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
-          <div><strong>Email</strong><span>info@tahuglobal.org</span></div>
+          <div><strong>Email</strong><span>info@tahu.or.ke</span></div>
         </div>
         <div class="info-row">
           <svg class="ic" viewBox="0 0 20 20"><path d="M4 3h3l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v3a2 2 0 0 1-2 2C9 19 1 11 1 5a2 2 0 0 1 2-2Z" fill="#fff"/></svg>
@@ -819,16 +806,15 @@
   </div>
 </section>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged photo"><button id="lbClose" aria-label="Close">&times;</button><img id="lbImg" alt=""></div>
+
 <footer>
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand">
-          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wgARCABkAGQDASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAYHAwQFAQj/xAAZAQEBAAMBAAAAAAAAAAAAAAAAAwIEBQb/2gAMAwEAAhADEAAAAfqkAAAAAAAAAAAAAABpVvSFqq27WUZeiW3KnO2qs9twb7EPTgAIXNMGWFeYLKV1I7zJsheoOfcGvyd7ujrQAAAAAAAAAAAAAAAAAAAAAA//xAAiEAACAgEEAQUAAAAAAAAAAAADBQIEBgABEyAREhQVUGD/2gAIAQEAAQUC+8dvvjjrG29mXW5A5KwLTozps8uVbbRz7XRHYi3198llRmJd4yxq5I7fsBcQGTL8Z9cAobEIW10ZMA0rlOnli6c6+NVpgb9pAHPfgHrcA99cI/PCPV9aJhGgnDQn+E//xAAlEQABAgUDBAMAAAAAAAAAAAADAREAAgQTIRJB8QUgMNFAcZH/2gAIAQMBAT8B85C22w8LVjTU+3ECqBmJakXPHuDzVourJTPhfxt+yaXU0LSDXaBilEW9KmePUKCiIZK4j3URm2+/kf/EACURAAEDAgMJAAAAAAAAAAAAAAEAAgMEExESYRQgISMwMUBBcf/aAAgBAgEBPwHrtZm9q07hqpAY253KOSCSj2gbgOCvOUnMZkPZW6puNOwi0Tjr88j/xAAtEAACAQMCAgoBBQAAAAAAAAABAgMABBESMRNBBRQgISIyM1FSkUJQYGFysf/aAAgBAQAGPwL9cS3jA4jDUSeQoK+Dnn2nW2kWKb8XZcgVcdH9dg1QoH18HfNGO3CyraRrJdHG+eQ/2ujpY5FFvO41MfjVnDbTxyrITr09/KustjXgmrO8O7gI2KSEbJhmPbvb9pIuFLEqKurxZFXEl7dydZuHLSi2nITHtVpA00Elva3JddTd/D9tt6sZoeDGsDMZOR2p7KN4GiOdMhbvANQW6eNogp/tRlaPhcQgBCcnt5aNSf5Femv1Xpr9V5F+q8i/VDXkMNmXetYLSSfJ+X7F/8QAJRABAAICAQQABwEAAAAAAAAAAREhADFxIEFRYVBggZGx0eHw/9oACAEBAAE/IfjkxDtSkg+tOIumoIvqYC47lLk4nI56fTRUT7zy5tlDgqeHGCICZ1MmfWCKDKkBTjJkq+CqnDEV89pZ/wB5yfb9IHX20ioQbIrWBKqcJLEKkjz5jF1NaqekU/rDSGCmGBEH5y5QwjyRgJ1qsQBGMeCamA2v262CNtFc392mt4sqq7k4sm92xvImbuOB/fvgYtjSBJh6+Rf/2gAMAwEAAgADAAAAEPPPPPPPPPPPPPPPPtuo/PPPQQaPPPPPPPPPPPPPPPPPPPPPPPP/xAAiEQEAAgIBBAIDAAAAAAAAAAABESExUQBBYXGBIDBAofD/2gAIAQMBAT8Q++QJyoiM6tNcy4Vn24bBp1HLSrEkRQsnj++WUxITQEy7l95x0+ASPRngR/Gxvdg+eR9XntgY1T2ccBowSUQl4ZTZjf4//8QAJBEBAAIBAwEJAAAAAAAAAAAAAREhAEFR0YEgMDFAYZGh4fD/2gAIAQIBAT8Q7+KoCN54yan5E/JZisIAn114xRQDDvMwe8nYeYakZa39aV0yU20iuvLkYQGVwBFGniU7PmP/xAAiEAEAAgIBBQADAQAAAAAAAAABESEAMVEgQWGBkVBgccH/2gAIAQEAAT8Q/OKQBNlSAO6dmg0zVUMiEQ0hXUBh7doNkmYN7Z7Y0YPdHQLCO+e2DobcJjQufqJ/ofrB1DY8GZw2TcQBucp+Z2CwnJwr1lCIgAAUPCPpYSkBBq0h9M/OtlKfsCnNAOiK2ViVhJqRgQlFKlpt9VhDJWkDNTGk1hMGbAiBAw7kRONCoLtXTu2yd4KYnM2Mmhm4/wBjCpxuhBgaN/vEvUHRoWBW1PB8wGpx4Zw1ej5lOPEpdbrwfMWbGiSBRZYvR8MAAYAkkrXbJA1YSXssRHhHEHpF0mwABPMT5/Rf/9k=" alt="TAHU logo">
-          <span>TAHU</span>
-        </div>
-        <div class="footer-tag">Transform • Actualize • Hub for Uplift</div>
+        <div class="footer-logo"><img src="images/logo-full.png" alt="TAHU: Transform. Actualize. Hub for Uplift."></div>
         <p style="font-size:.9rem; max-width:280px;">Empowering women through data literacy and digital skills.</p>
+        <p style="font-size:.85rem; color:var(--aqua); margin-top:10px; font-weight:600;">#TransformWithTAHU</p>
       </div>
       <div>
         <h4>Quick Links</h4>
@@ -843,8 +829,9 @@
         <h4>Connect</h4>
         <ul>
           <li><a href="https://www.facebook.com/profile.php?id=61582864181373" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="#contact">info@tahuglobal.org</a></li>
+          <li><a href="#contact">info@tahu.or.ke</a></li>
           <li><a href="#contact">Nairobi, Kenya</a></li>
+          <li>www.tahu.or.ke · @tahuglobal</li>
         </ul>
       </div>
     </div>
@@ -920,70 +907,15 @@
   }, { threshold: 0.4 });
   counters.forEach(el => counterIO.observe(el));
 
-  // Ambient node canvas in hero
-  const svgNS = "http://www.w3.org/2000/svg";
-  const canvas = document.getElementById('nodeCanvas');
-  function sizeCanvas(){
-    const hero = document.querySelector('.hero');
-    canvas.setAttribute('viewBox', `0 0 ${hero.clientWidth} ${hero.clientHeight}`);
-  }
-  sizeCanvas();
-  window.addEventListener('resize', sizeCanvas);
-
-  const nodeCount = window.innerWidth < 700 ? 16 : 30;
-  const hero = document.querySelector('.hero');
-  const nodes = [];
-  for(let i=0;i<nodeCount;i++){
-    nodes.push({
-      x: Math.random()*hero.clientWidth,
-      y: Math.random()*hero.clientHeight,
-      vx: (Math.random()-0.5)*0.15,
-      vy: (Math.random()-0.5)*0.15,
-      r: Math.random()*1.6+1
-    });
-  }
-  const circles = nodes.map(n => {
-    const c = document.createElementNS(svgNS, 'circle');
-    c.setAttribute('r', n.r);
-    c.setAttribute('fill', '#7FD9DE');
-    c.setAttribute('opacity', '0.55');
-    canvas.appendChild(c);
-    return c;
-  });
-  const lineGroup = document.createElementNS(svgNS, 'g');
-  canvas.insertBefore(lineGroup, canvas.firstChild);
-
-  function reduceMotion(){
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  function animate(){
-    if(!reduceMotion()){
-      nodes.forEach(n=>{
-        n.x += n.vx; n.y += n.vy;
-        if(n.x < 0 || n.x > hero.clientWidth) n.vx *= -1;
-        if(n.y < 0 || n.y > hero.clientHeight) n.vy *= -1;
-      });
-    }
-    nodes.forEach((n,i)=>{ circles[i].setAttribute('cx', n.x); circles[i].setAttribute('cy', n.y); });
-
-    let lines = '';
-    for(let i=0;i<nodes.length;i++){
-      for(let j=i+1;j<nodes.length;j++){
-        const dx = nodes[i].x-nodes[j].x, dy = nodes[i].y-nodes[j].y;
-        const dist = Math.sqrt(dx*dx+dy*dy);
-        if(dist < 130){
-          const op = (1 - dist/130) * 0.25;
-          lines += `<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${nodes[j].x}" y2="${nodes[j].y}" stroke="#7FD9DE" stroke-width="1" opacity="${op}"/>`;
-        }
-      }
-    }
-    lineGroup.innerHTML = lines;
-    requestAnimationFrame(animate);
-  }
-  requestAnimationFrame(animate);
+  // Gallery lightbox
+  const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg');
+  document.querySelectorAll('.gallery-tile').forEach(t => t.addEventListener('click', () => {
+    lbImg.src = t.dataset.full; lbImg.alt = t.dataset.alt || ''; lb.classList.add('open');
+  }));
+  const closeLb = () => lb.classList.remove('open');
+  lb.addEventListener('click', e => { if(e.target !== lbImg) closeLb(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLb(); });
 </script>
 
 </body>
-</html>
 </html>
